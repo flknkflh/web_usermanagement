@@ -9,13 +9,14 @@ import os
 import uvicorn
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
+from sqlalchemy import inspect, text
 
 # Import koneksi database dan model
 from database import engine
 import models
 
 # Import router dari masing-masing modul fitur
-from routers import auth, profile
+from routers import admin, auth, profile
 
 # ── SETUP APLIKASI ─────────────────────────────────────────
 # FastAPI() membuat instance aplikasi web kita
@@ -29,6 +30,25 @@ os.makedirs("static/uploads", exist_ok=True)
 # Ini seperti menjalankan CREATE TABLE IF NOT EXISTS di SQL.
 models.Base.metadata.create_all(bind=engine)
 
+
+def migrate_existing_database():
+    inspector = inspect(engine)
+    columns = [column["name"] for column in inspector.get_columns("users")]
+
+    with engine.begin() as connection:
+        if "role" not in columns:
+            connection.execute(text("ALTER TABLE users ADD COLUMN role VARCHAR NOT NULL DEFAULT 'user'"))
+
+        first_user_id = connection.execute(text("SELECT id FROM users ORDER BY id LIMIT 1")).scalar()
+        if first_user_id:
+            connection.execute(
+                text("UPDATE users SET role = 'admin' WHERE id = :user_id"),
+                {"user_id": first_user_id},
+            )
+
+
+migrate_existing_database()
+
 # Daftarkan folder "static" supaya FastAPI bisa serve file statis
 # (CSS, gambar upload, dll) langsung dari folder tersebut.
 # http://localhost:8000/static/uploads/foto.jpg → baca file static/uploads/foto.jpg
@@ -38,6 +58,7 @@ app.mount("/static", StaticFiles(directory="static"), name="static")
 # Semua endpoint di auth.py dan profile.py akan tersedia di app ini.
 app.include_router(auth.router)
 app.include_router(profile.router)
+app.include_router(admin.router)
 
 
 # ── HALAMAN UTAMA ──────────────────────────────────────────

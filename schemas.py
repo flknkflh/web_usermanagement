@@ -15,6 +15,7 @@ class UserRegister(BaseModel):
     email: str
     password: str
     full_name: str = ""  # tanda = "" artinya nilai default kosong (opsional)
+    role: str = "user"
 
 # Schema untuk login.
 # Hanya butuh username dan password.
@@ -28,3 +29,4 @@ class UserLogin(BaseModel):
 class UserUpdate(BaseModel):
     full_name: str = None  # None = kosong/tidak diisi
     email: str = None
+    role: str = None

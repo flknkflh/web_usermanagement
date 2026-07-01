@@ -94,6 +94,12 @@
     <hr class="divider">
 
     {# ── LOGOUT & HAPUS AKUN ── #}
+    {% if user.role == "admin" %}
+    <a href="/admin/users" style="display:block; margin-bottom:8px;">
+        <button type="button" class="btn btn-primary">Manajemen Akun</button>
+    </a>
+    {% endif %}
+
     <a href="/logout">
         <button type="button" class="btn btn-secondary">Logout</button>
     </a>

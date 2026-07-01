@@ -14,6 +14,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            padding: 24px;
         }
 
         .card {
@@ -26,6 +27,7 @@
         }
 
         .card-wide { max-width: 560px; }
+        .card-admin { max-width: 1100px; }
 
         h1 {
             text-align: center;
@@ -53,7 +55,8 @@
 
         input[type="text"],
         input[type="email"],
-        input[type="password"] {
+        input[type="password"],
+        select {
             width: 100%;
             padding: 10px 14px;
             border: 1.5px solid #ddd;
@@ -120,6 +123,64 @@
             text-transform: uppercase;
             letter-spacing: 0.05em;
             margin-bottom: 14px;
+        }
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        th,
+        td {
+            border-bottom: 1px solid #eee;
+            padding: 10px 8px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            color: #6b7280;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .inline-form {
+            display: grid;
+            grid-template-columns: minmax(120px, 1fr) minmax(170px, 1.4fr) minmax(140px, 1fr) minmax(120px, 1fr) 100px 100px;
+            gap: 8px;
+            align-items: start;
+            min-width: 760px;
+        }
+
+        .create-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .actions .btn,
+        .inline-form .btn {
+            padding: 10px;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 760px) {
+            body { align-items: flex-start; padding: 12px; }
+            .card { padding: 24px; }
+            .create-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>

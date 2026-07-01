@@ -37,3 +37,7 @@ class User(Base):
 
     # Nama file foto profil. Kosong kalau belum upload.
     photo = Column(String, nullable=True)
+
+    # Role menentukan hak akses user.
+    # "admin" boleh membuka halaman manajemen akun.
+    role = Column(String, nullable=False, default="user")

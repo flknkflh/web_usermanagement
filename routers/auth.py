@@ -53,7 +53,8 @@ def register_user(
         username=username,
         email=email,
         password=password,  # plain text — ingat: ini hanya untuk pembelajaran!
-        full_name=full_name
+        full_name=full_name,
+        role="user"
     )
 
     # db.add() → tambahkan objek ke sesi (antrian penyimpanan)
@@ -91,11 +92,19 @@ def login_user(
             "error": "Username atau password salah!"
         })
 
-    # Login berhasil → redirect ke halaman profil
-    return RedirectResponse(url=f"/profile/{user.id}", status_code=303)
+    # Login berhasil → admin masuk ke halaman manajemen akun
+    if user.role == "admin":
+        response = RedirectResponse(url="/admin/users", status_code=303)
+    else:
+        response = RedirectResponse(url=f"/profile/{user.id}", status_code=303)
+
+    response.set_cookie(key="user_id", value=str(user.id), httponly=True)
+    return response
 
 
 # ── LOGOUT ────────────────────────────────────────────────
 @router.get("/logout")
-def logout():
-    return RedirectResponse(url="/login", status_code=303)
+def logout(request: Request):
+    response = RedirectResponse(url="/login", status_code=303)
+    response.delete_cookie(key="user_id")
+    return response
